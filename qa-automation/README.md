@@ -1,4 +1,4 @@
-# QA Training App - Test Automation (Group __)
+# QA Training App - Test Automation (Group 27)
 
 Automated API and UI tests for the QA Training App (SRS v2.2) using
 **Java 21, Maven, Cucumber, Playwright (UI), RestAssured (API) and Jenkins**.
