@@ -1,0 +1,54 @@
+// Windows agent (uses bat). On Linux or Mac replace each "bat" with "sh"
+// and use the curl health check shown in the comment below.
+pipeline {
+  agent any
+  options { timestamps() }
+  triggers { pollSCM('H/5 * * * *') }          // look for new commits every 5 minutes
+
+  stages {
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+
+    stage('Check application') {
+      steps {
+        // The application and MySQL must already be running on this computer (port 8080).
+        bat 'powershell -ExecutionPolicy Bypass -File scripts/check-health.ps1'
+        // Linux / Mac:
+        // sh 'for i in $(seq 1 20); do curl -s localhost:8080/api/health | grep -q UP && exit 0; sleep 3; done; exit 1'
+      }
+    }
+
+    stage('Gate tests') {
+      steps {
+        bat 'mvn -B test -Dcucumber.filter.tags="not @known" -DbaseUrl=http://localhost:8080'
+      }
+      post {
+        always {
+          junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+        }
+      }
+    }
+
+    stage('Known-bug tests') {
+      steps {
+        // These scenarios fail on purpose until the developers fix the reported bugs.
+        // The stage is marked UNSTABLE (yellow) instead of failing the whole build.
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+          bat 'mvn -B test -Dcucumber.filter.tags="@known" ' +
+              '-DbaseUrl=http://localhost:8080 -Dcucumber.plugin="html:target/known-report.html"'
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: 'target/*.html, target/*.json, target/screenshots/**',
+                       allowEmptyArchive: true
+      publishHTML([reportDir: 'target', reportFiles: 'cucumber-report.html',
+                   reportName: 'Cucumber Report', keepAll: true, allowMissing: true,
+                   alwaysLinkToLastBuild: true])
+    }
+  }
+}
