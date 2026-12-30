@@ -27,8 +27,13 @@ public class TestContext {
     public String plantName;
     public int plantId;
     public String categoryName;
+    public String categorySearchKey;
+    public String updatedCategoryName;
+    public String childCategoryName;
     public int categoryId;
     public List<Integer> categoryIds;
+    public List<String> parentOptionsOnAdd;
+    public List<String> parentOptionsOnEdit;
     public String username;
     public String password;
 
