@@ -6,6 +6,7 @@ import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import io.restassured.response.Response;
+import java.util.List;
 
 /**
  * Data shared by all step classes during ONE scenario.
@@ -27,6 +28,7 @@ public class TestContext {
     public int plantId;
     public String categoryName;
     public int categoryId;
+    public List<Integer> categoryIds;
     public String username;
     public String password;
 
