@@ -11,7 +11,7 @@ Automated API and UI tests for the QA Training App (SRS v2.2) using
 | 2 | Dashboard, Categories | `api/m2_categories.feature` | `ui/m2_categories.feature` |
 | 3 | Plants | `api/m3_plants.feature` | (add) |
 | 4 | Sales, Buy Plant | `api/m4_sales.feature` | (add) |
-| 5 | Users, Registration | `api/m5_registration.feature` | `ui/m5_users.feature` |
+| 5 | Users, Registration (30 spreadsheet cases, plus 2 supplemental API regressions) | `api/m5_registration.feature` | `ui/m5_users.feature` |
 | 6 | Catalog, Details, My Purchases | `api/m6_catalog.feature` | `ui/m6_catalog.feature` |
 
 Scenarios that fail because of a reported bug carry the tags `@known @BUG-xxx`.

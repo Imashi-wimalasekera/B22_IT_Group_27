@@ -28,7 +28,11 @@ public class TestContext {
     public String categoryName;
     public int categoryId;
     public String username;
+    public String otherUsername;
     public String password;
+    public int userId;
+    public int adminId;
+    public String clientTokenBefore;
 
     private String adminToken;
     private String clientToken;
