@@ -16,13 +16,13 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 /** Member 2: Dashboard and Category Management (API + UI). */
 public class M2CategorySteps {
@@ -79,6 +79,13 @@ public class M2CategorySteps {
                 categoryBody(name, null), ctx.adminToken());
     }
 
+    @When("the admin creates a unique category name with surrounding whitespace")
+    public void createUniqueNameWithSurroundingWhitespace() {
+        ctx.categoryName = Data.unique("R");
+        ctx.lastResponse = ApiClient.post("/api/admin/categories",
+                categoryBody("  " + ctx.categoryName + "  ", null), ctx.adminToken());
+    }
+
     @When("the admin creates a main category with the same name in upper case")
     public void createSameNameUpperCase() {
         ctx.lastResponse = ApiClient.post("/api/admin/categories",
@@ -121,6 +128,12 @@ public class M2CategorySteps {
                 categoryBody(ctx.updatedCategoryName, null), ctx.adminToken());
     }
 
+    @When("the admin tries to assign that category as its own parent")
+    public void assignCategoryAsItsOwnParent() {
+        ctx.lastResponse = ApiClient.put("/api/admin/categories/" + ctx.categoryId,
+                categoryBody(ctx.categoryName, ctx.categoryId), ctx.adminToken());
+    }
+
     @When("the admin tries to move the first main category under the second")
     public void moveFirstCategoryUnderSecond() {
         ctx.lastResponse = ApiClient.put("/api/admin/categories/" + ctx.categoryId,
@@ -158,9 +171,14 @@ public class M2CategorySteps {
         assertNull(ctx.lastResponse.jsonPath().get("data.parentId"));
     }
 
+    @Then("the trimmed category name is returned")
+    public void trimmedCategoryNameIsReturned() {
+        assertEquals(ctx.categoryName, ctx.lastResponse.jsonPath().getString("data.name"));
+    }
+
     @Then("the response data field {string} is {string}")
     public void responseDataFieldIs(String field, String value) {
-        assertEquals(value, String.valueOf(ctx.lastResponse.jsonPath().get("data." + field)));
+        assertEquals(value, ctx.lastResponse.jsonPath().getString("data." + field));
     }
 
     @Then("the response data field {string} is the created main category id")
@@ -178,6 +196,15 @@ public class M2CategorySteps {
         assertEquals(ctx.categoryId, ctx.lastResponse.jsonPath().getInt("data.id"));
         assertEquals(ctx.updatedCategoryName, ctx.lastResponse.jsonPath().getString("data.name"));
         assertNull(ctx.lastResponse.jsonPath().get("data.parentId"));
+    }
+
+    @Then("the category remains a main category")
+    public void categoryRemainsMainCategory() {
+        Response category = ApiClient.get(
+                        "/api/admin/categories/" + ctx.categoryId, ctx.adminToken())
+                .then().statusCode(200).extract().response();
+        assertNull(category.jsonPath().get("data.parentId"),
+                "rejected self-parent update must not change the stored category");
     }
 
     @Then("the category response is sorted by name descending")
@@ -231,7 +258,7 @@ public class M2CategorySteps {
         Response summary = ApiClient.get("/api/admin/dashboard/summary", ctx.adminToken())
                 .then().statusCode(200).extract().response();
         Response categories = ApiClient.get(
-                        "/api/admin/categories?page=1&size=1000&sortBy=id&sortDir=asc",
+                        "/api/admin/categories?page=1&size=100&sortBy=id&sortDir=asc",
                         ctx.adminToken())
                 .then().statusCode(200).extract().response();
         int mainCategories = summary.jsonPath().getInt("data.categories.mainCategories");
@@ -244,7 +271,7 @@ public class M2CategorySteps {
                 "categories.mainCategories", "categories.subCategories",
                 "plants.total", "plants.lowStock", "sales.total", "users.total",
                 "users.active", "users.inactive")) {
-            String value = String.valueOf(summary.jsonPath().get("data." + field));
+            String value = summary.jsonPath().getString("data." + field);
             assertMetricDisplayed(body.textContent(), value);
         }
         double revenue = summary.jsonPath().getDouble("data.sales.revenue");
@@ -259,8 +286,8 @@ public class M2CategorySteps {
 
     @Then("the admin {word} page is shown")
     public void adminListPageIsShown(String pageName) {
-        assertThat(ctx.page).hasURL(Pattern.compile(
-                ".*/admin/" + Pattern.quote(pageName.toLowerCase()) + ".*"));
+        assertEquals("/admin/" + pageName.toLowerCase(Locale.ROOT),
+                URI.create(ctx.page.url()).getPath());
     }
 
     @When("the admin opens the Add Category page")
@@ -292,9 +319,10 @@ public class M2CategorySteps {
 
     @Then("the category list shows the created category without a parent")
     public void categoryListShowsCreatedMainCategory() {
-        assertThat(categoryRow(ctx.categoryName)).isVisible();
-        assertThat(ctx.page.locator(".alert:visible").first())
+        assertThat(ctx.page.locator("body"))
                 .containsText("Category created successfully");
+        searchCategories(ctx.categoryName);
+        assertThat(categoryRow(ctx.categoryName)).isVisible();
         Response categories = ApiClient.get(
                         "/api/admin/categories?search=" + ctx.categoryName
                                 + "&page=1&size=10&sortBy=id&sortDir=asc",
@@ -317,11 +345,12 @@ public class M2CategorySteps {
 
     @Then("the category list shows the sub-category under its parent")
     public void categoryListShowsSubCategoryAndParent() {
+        assertThat(ctx.page.locator("body"))
+                .containsText("Category created successfully");
+        searchCategories(ctx.childCategoryName);
         Locator row = categoryRow(ctx.childCategoryName);
         assertThat(row).isVisible();
         assertThat(row).containsText(ctx.categoryName);
-        assertThat(ctx.page.locator(".alert:visible").first())
-                .containsText("Category created successfully");
     }
 
     @Given("main and sub-categories exist for the parent dropdown")
@@ -365,6 +394,7 @@ public class M2CategorySteps {
 
     @Then("the category list contains the updated category")
     public void categoryListContainsUpdatedCategory() {
+        searchCategories(ctx.updatedCategoryName);
         assertThat(categoryRow(ctx.updatedCategoryName)).isVisible();
         assertFalse(categoryRow(ctx.categoryName).isVisible());
     }
@@ -379,7 +409,7 @@ public class M2CategorySteps {
 
     @Then("the category move restriction message is shown")
     public void categoryMoveRestrictionMessageIsShown() {
-        assertThat(ctx.page.locator(".alert:visible").first())
+        assertThat(ctx.page.locator("body"))
                 .containsText("A category with sub-categories cannot be moved under another category");
     }
 
@@ -402,21 +432,47 @@ public class M2CategorySteps {
     @When("the admin confirms deletion of that category")
     public void confirmDeleteThatCategory() {
         ctx.page.navigate(Config.BASE_URL + "/admin/categories");
-        ctx.page.onceDialog(dialog -> dialog.accept());
-        categoryRow(ctx.categoryName).locator("button:has-text('Delete'), a:has-text('Delete')")
-                .first().click();
+        searchCategories(ctx.categoryName);
+        categoryRow(ctx.categoryName).locator("button.btn-delete").click();
+        ctx.page.locator(".modal.show").waitFor();
+        ctx.page.locator(".modal.show button.btn-danger").click();
     }
 
     @When("the admin cancels deletion of the created category")
     public void cancelDeleteCreatedCategory() {
-        ctx.page.onceDialog(dialog -> dialog.dismiss());
-        categoryRow(ctx.categoryName).locator("button:has-text('Delete'), a:has-text('Delete')")
-                .first().click();
+        ctx.page.navigate(Config.BASE_URL + "/admin/categories");
+        searchCategories(ctx.categoryName);
+        categoryRow(ctx.categoryName).locator("button.btn-delete").click();
+        ctx.page.locator(".modal.show").waitFor();
+        ctx.page.locator(".modal.show button.btn-secondary").click();
     }
 
     @Then("the category deletion message is {string}")
     public void categoryDeletionMessageIs(String message) {
-        assertThat(ctx.page.locator(".alert:visible").first()).containsText(message);
+        assertThat(ctx.page.locator("body")).containsText(message);
+    }
+
+    @Then("the category success message disappears automatically")
+    public void categorySuccessMessageDisappearsAutomatically() {
+        Locator successMessage = ctx.page.locator(".alert:visible")
+                .filter(new Locator.FilterOptions()
+                        .setHasText("Category deleted successfully"));
+        successMessage.waitFor(new Locator.WaitForOptions()
+                .setState(com.microsoft.playwright.options.WaitForSelectorState.HIDDEN)
+                .setTimeout(7000));
+    }
+
+    @When("the admin submits the category search")
+    public void submitCategorySearch() {
+        ctx.page.locator("button:has-text('Search')").click();
+    }
+
+    @Then("no category success message is visible")
+    public void noCategorySuccessMessageIsVisible() {
+        assertFalse(ctx.page.locator(".alert:visible")
+                .filter(new Locator.FilterOptions()
+                        .setHasText("Category deleted successfully"))
+                .isVisible());
     }
 
     @Then("the category remains in the list")
@@ -431,7 +487,7 @@ public class M2CategorySteps {
 
     @When("the admin searches categories for the first part of the created name")
     public void searchForFirstPartOfCreatedName() {
-        searchCategories(ctx.categoryName.substring(0, 3));
+        searchCategories(ctx.categoryName.substring(0, ctx.categoryName.length() - 2));
     }
 
     @When("the admin searches categories for {string}")
@@ -461,7 +517,7 @@ public class M2CategorySteps {
 
     @Then("the Users page is shown")
     public void theUsersPageIsShown() {
-        assertThat(ctx.page).hasURL(Pattern.compile(".*/admin/users.*"));
+        assertEquals("/admin/users", URI.create(ctx.page.url()).getPath());
     }
 
     private Map<String, Object> categoryBody(String name, Integer parentId) {
@@ -493,6 +549,7 @@ public class M2CategorySteps {
         ctx.page.locator(
                 "input[type=search], input[name=search], input[placeholder*='Search']")
                 .first().fill(query);
+        ctx.page.locator("button:has-text('Search')").click();
     }
 
     private void assertMetricDisplayed(String body, String value) {

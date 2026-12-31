@@ -29,9 +29,9 @@ Feature: M2 Category Management API (SRS 6.3)
     And the response error for "name" is "Category name already exists"
 
   Scenario: A category name is trimmed before creation
-    When the admin creates a main category named "  Rose  "
+    When the admin creates a unique category name with surrounding whitespace
     Then the response status is 201
-    And the response data field "name" is "Rose"
+    And the trimmed category name is returned
 
   Scenario: Same category name is allowed under different main categories
     Given two main categories exist
@@ -66,6 +66,13 @@ Feature: M2 Category Management API (SRS 6.3)
     Then the response status is 200
     And the response message is "Category updated successfully"
     And updated category details are returned
+
+  @known @BUG-001
+  Scenario: A category cannot be assigned as its own parent
+    Given a main category exists
+    When the admin tries to assign that category as its own parent
+    Then the response status is 400
+    And the category remains a main category
 
   @M2-API-007
   Scenario: Moving a main category with children is rejected

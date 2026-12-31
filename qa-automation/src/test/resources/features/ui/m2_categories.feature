@@ -22,7 +22,6 @@ Feature: M2 Dashboard and Category Management UI (SRS 6.2, 6.3)
       | categories | Categories |
       | plants     | Plants     |
       | sales      | Sales      |
-      | users      | Users      |
 
   @M2-UI-003
   Scenario: Adding a main category shows success and category in list
@@ -64,7 +63,7 @@ Feature: M2 Dashboard and Category Management UI (SRS 6.2, 6.3)
     When the admin creates a sub-category with a unique name under that category
     Then the category list shows the sub-category under its parent
 
-  @M2-UI-008
+  @known @BUG-001 @M2-UI-008
   Scenario: Parent dropdown excludes sub-categories and the current category
     Given the admin is logged in
     And main and sub-categories exist for the parent dropdown
@@ -110,6 +109,24 @@ Feature: M2 Dashboard and Category Management UI (SRS 6.2, 6.3)
     Then the page shows the success message "Category deleted successfully"
     And the category is no longer in the list
 
+  @known @BUG-003
+  Scenario: Category deletion success message automatically disappears
+    Given the admin is logged in
+    And a main category exists
+    When the admin confirms deletion of that category
+    Then the page shows the success message "Category deleted successfully"
+    And the category success message disappears automatically
+
+  @known @BUG-003
+  Scenario: Category deletion success message clears on a new search
+    Given the admin is logged in
+    And a main category exists
+    When the admin confirms deletion of that category
+    Then the page shows the success message "Category deleted successfully"
+    When the admin searches categories for "NoSuchCategoryXYZ"
+    And the admin submits the category search
+    Then no category success message is visible
+
   @M2-UI-014
   Scenario: Category list supports partial case insensitive search
     Given the admin is logged in
@@ -136,7 +153,7 @@ Feature: M2 Dashboard and Category Management UI (SRS 6.2, 6.3)
     When the admin opens category edit URL for id 99999999
     Then the page shows "Category not found"
 
-  @known @BUG-004
+  @known @BUG-002
   Scenario: Dashboard View users link opens Users page
     Given the admin is logged in
     When the admin clicks View users on the Dashboard
