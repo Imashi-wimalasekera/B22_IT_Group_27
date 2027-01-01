@@ -16,6 +16,11 @@ public class AdminUsersPage {
         page.navigate(Config.BASE_URL + "/admin/users?search=" + username);
     }
 
+    public void searchFor(String username) {
+        page.locator("input[placeholder='Username or email']").fill(username);
+        page.locator("button:has-text('Search')").click();
+    }
+
     public Locator row(String username) {
         return page.locator("tbody tr", new Page.LocatorOptions().setHasText(username));
     }
@@ -30,6 +35,18 @@ public class AdminUsersPage {
 
     public void cancelInDialog() {
         page.locator(".modal.show button:has-text('Cancel')").click();
+    }
+
+    public void clickActivate(String username) {
+        row(username).getByText("Activate").click();
+    }
+
+    public void showInactiveOnly() {
+        page.locator("select").selectOption("INACTIVE");
+    }
+
+    public Locator headers() {
+        return page.locator("thead th");
     }
 
     public Locator statusBadge(String username) {

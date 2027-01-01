@@ -35,7 +35,11 @@ public class TestContext {
     public List<String> parentOptionsOnAdd;
     public List<String> parentOptionsOnEdit;
     public String username;
+    public String otherUsername;
     public String password;
+    public int userId;
+    public int adminId;
+    public String clientTokenBefore;
 
     private String adminToken;
     private String clientToken;
