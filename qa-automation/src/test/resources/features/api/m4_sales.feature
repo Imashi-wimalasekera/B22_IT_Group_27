@@ -28,7 +28,7 @@ Feature: M4 Sales and purchases API (SRS 6.5.2, 7.5)
     Then the response status is 201
     And the plant stock is 8
 
-  # ---------------------------------------------------------------- added by Member 4 (225106R)
+  #  added by Member 4 (225106R)
 
   Scenario: An admin sale is recorded with the total price and customer Admin
     Given a plant with price 20 and stock 10 exists
