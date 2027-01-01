@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="224009N" tests="15" failures="1"><testcase name="M3-UI-001" classname="Admin adds a plant with valid details and a one-decimal price" time="12.174116" timestamp="2027-01-01T11:59:09.009Z" /><testcase name="M3-UI-002" classname="Empty Add Plant form shows required field messages" time="2.9110182" timestamp="2027-01-01T11:59:21.217Z" /><testcase name="M3-UI-003" classname="Plant names longer than 25 characters are rejected" time="3.3193192" timestamp="2027-01-01T11:59:24.147Z" /><testcase name="M3-UI-004" classname="Plant names are unique regardless of letter case" time="3.395679" timestamp="2027-01-01T11:59:27.484Z" /><testcase name="M3-UI-005" classname="Prices above 10000.00 are rejected" time="3.4655103" timestamp="2027-01-01T11:59:30.898Z" /><testcase name="M3-UI-006" classname="A plant can be added at the maximum price" time="3.3139942" timestamp="2027-01-01T11:59:34.377Z" /><testcase name="M3-UI-007" classname="Prices with more than two significant decimal places are rejected" time="3.1404947" timestamp="2027-01-01T11:59:37.703Z" /><testcase name="M3-UI-008" classname="Negative plant quantities are rejected" time="3.4382564" timestamp="2027-01-01T11:59:40.855Z" /><testcase name="M3-UI-009" classname="The Add Plant category dropdown contains sub-categories but not main categories" time="3.3260062" timestamp="2027-01-01T11:59:44.306Z" /><testcase name="M3-UI-010" classname="Admin can update a plant price" time="4.021422" timestamp="2027-01-01T11:59:47.639Z" /><testcase name="M3-UI-011" classname="Editing an unknown plant displays Plant not found" time="2.5437024" timestamp="2027-01-01T11:59:51.671Z" /><testcase name="M3-UI-012" classname="Low stock badge is shown below five but not at five" time="8.3658528" timestamp="2027-01-01T11:59:54.230Z"><failure>org.opentest4j.AssertionFailedError: Locator expected to have count: 0
+Received: 1
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("#plants-body tr").filter(new Locator.FilterOptions().setHas(getByText("M3 Five Stock", new Page.GetByTextOptions().setExact(true)))).locator(".badge-low")
+    9 × locator resolved to 1 element
+      - unexpected value "1"
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:51)
+	at com.microsoft.playwright.impl.LocatorAssertionsImpl.hasCount(LocatorAssertionsImpl.java:186)
+	at com.microsoft.playwright.assertions.LocatorAssertions.hasCount(LocatorAssertions.java:1510)
+	at com.group.steps.Member3UiSteps.badges(Member3UiSteps.java:201)
+	at ✽.only the plant with quantity 4 shows the Low badge(classpath:features/ui/m3_plants.feature:105)
+</failure></testcase><testcase name="M3-UI-013" classname="Deleting an unsold plant requires confirmation and removes it" time="3.9129969" timestamp="2027-01-01T12:00:02.618Z" /><testcase name="M3-UI-014" classname="A plant with sales records cannot be deleted" time="4.2168533" timestamp="2027-01-01T12:00:06.542Z" /><testcase name="M3-UI-015" classname="Filtering by a main category shows plants from all its sub-categories" time="2.763007" timestamp="2027-01-01T12:00:10.772Z" /></testsuite>

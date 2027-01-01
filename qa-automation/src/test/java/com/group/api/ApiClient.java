@@ -33,6 +33,10 @@ public final class ApiClient {
         return spec(token).get(path);
     }
 
+    public static Response get(String path, String token, Map<String, ?> parameters) {
+        return spec(token).queryParams(parameters).get(path);
+    }
+
     public static Response patch(String path, String token) {
         return spec(token).patch(path);
     }
@@ -45,8 +49,15 @@ public final class ApiClient {
 
     /** app = "admin" or "client". Returns the raw response (any status). */
     public static Response login(String app, String username, String password) {
-        String path = "admin".equalsIgnoreCase(app)
-                ? "/api/admin/auth/login" : "/api/client/public/auth/login";
+        String path;
+        if ("admin".equalsIgnoreCase(app)) {
+            path = "/api/admin/auth/login";
+        } else if ("client".equalsIgnoreCase(app)) {
+            path = "/api/client/public/auth/login";
+        } else {
+            throw new IllegalArgumentException(
+                    "Unsupported app: " + app + "; expected 'admin' or 'client'.");
+        }
         return post(path, Map.of("username", username, "password", password), null);
     }
 
