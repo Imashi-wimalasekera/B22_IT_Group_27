@@ -9,7 +9,7 @@ Automated API and UI tests for the QA Training App (SRS v2.2) using
 |---|---|---|---|
 | 1 | Login, access control | `api/m1_auth.feature` | `ui/m1_login.feature` |
 | 2 | Dashboard, Categories | `api/m2_categories.feature` | `ui/m2_categories.feature` |
-| 3 | Plants | `api/m3_plants.feature` | (add) |
+| 3 | Plants | `api/m3_plants.feature` | `ui/m3_plants.feature` |
 | 4 | Sales, Buy Plant | `api/m4_sales.feature` | (add) |
 | 5 | Users, Registration | `api/m5_registration.feature` | `ui/m5_users.feature` |
 | 6 | Catalog, Details, My Purchases | `api/m6_catalog.feature` | `ui/m6_catalog.feature` |
@@ -33,6 +33,7 @@ mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.classpat
 ```
 mvn test                                          # everything
 mvn test -Dcucumber.filter.tags="@smoke"          # smoke set
+mvn test -Dcucumber.filter.tags="@m3"             # Member 3 API and UI tests
 mvn test -Dcucumber.filter.tags="@m5"             # one member's module
 mvn test -Dcucumber.filter.tags="not @known"      # the "gate": all except known bugs
 mvn test -Dcucumber.filter.tags="@known"          # only the known-bug scenarios
@@ -85,3 +86,4 @@ Start Jenkins on port 8081 (`java -jar jenkins.war --httpPort=8081`) because the
 | 4 | | Sales, Buy Plant |
 | 5 | | Users, Registration |
 | 6 | | Catalog, Details, My Purchases |
+f

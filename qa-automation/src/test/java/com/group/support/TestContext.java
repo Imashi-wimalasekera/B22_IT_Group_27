@@ -6,6 +6,8 @@ import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import io.restassured.response.Response;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Data shared by all step classes during ONE scenario.
@@ -27,6 +29,18 @@ public class TestContext {
     public int plantId;
     public String categoryName;
     public int categoryId;
+    public String mainCategoryName;
+    public int mainCategoryId;
+    public String subCategoryName;
+    public int subCategoryId;
+    public String secondSubCategoryName;
+    public int secondSubCategoryId;
+    public String secondPlantName;
+    public String searchTerm;
+    public double expectedPlantPrice;
+    public int expectedPlantQuantity;
+    public List<String> paginationPlantNames = new ArrayList<>();
+    public List<String> expectedPaginationPlantNames = new ArrayList<>();
     public String username;
     public String password;
 

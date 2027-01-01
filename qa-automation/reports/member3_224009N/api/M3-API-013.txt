@@ -1,0 +1,2 @@
+GET /api/admin/plants?size=101 
+400 {"success":false,"message":"Size must be between 1 and 100"}
