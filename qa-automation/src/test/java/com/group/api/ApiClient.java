@@ -33,6 +33,10 @@ public final class ApiClient {
         return spec(token).get(path);
     }
 
+    public static Response get(String path, String token, Map<String, ?> parameters) {
+        return spec(token).queryParams(parameters).get(path);
+    }
+
     public static Response patch(String path, String token) {
         return spec(token).patch(path);
     }

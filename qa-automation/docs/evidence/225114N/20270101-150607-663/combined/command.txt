@@ -1,0 +1,1 @@
+﻿mvn "test" "-Dcucumber.filter.tags=@catalog225114N" "-DbaseUrl=http://127.0.0.1:18080" "-Dstyle.color=never"

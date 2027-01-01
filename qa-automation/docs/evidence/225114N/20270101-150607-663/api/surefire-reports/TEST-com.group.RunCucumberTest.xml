@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.group.RunCucumberTest" time="10.057" tests="59" errors="0" skipped="44" failures="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\DELL\Desktop\B22_IT_Group_27\qa-automation\target\test-classes;C:\Users\DELL\Desktop\B22_IT_Group_27\qa-automation\target\classes;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-java\7.20.1\cucumber-java-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-core\7.20.1\cucumber-core-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-gherkin\7.20.1\cucumber-gherkin-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-gherkin-messages\7.20.1\cucumber-gherkin-messages-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\gherkin\28.0.0\gherkin-28.0.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\messages\24.1.0\messages-24.1.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\testng-xml-formatter\0.2.0\testng-xml-formatter-0.2.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\query\12.2.0\query-12.2.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\tag-expressions\6.1.0\tag-expressions-6.1.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-expressions\17.1.0\cucumber-expressions-17.1.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\datatable\7.20.1\datatable-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-plugin\7.20.1\cucumber-plugin-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\docstring\7.20.1\docstring-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\html-formatter\21.7.0\html-formatter-21.7.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\junit-xml-formatter\0.5.0\junit-xml-formatter-0.5.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\ci-environment\10.0.1\ci-environment-10.0.1.jar;C:\Users\DELL\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-junit-platform-engine\7.20.1\cucumber-junit-platform-engine-7.20.1.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-picocontainer\7.20.1\cucumber-picocontainer-7.20.1.jar;C:\Users\DELL\.m2\repository\org\picocontainer\picocontainer\2.15\picocontainer-2.15.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-suite\1.11.4\junit-platform-suite-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-suite-api\1.11.4\junit-platform-suite-api-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-suite-engine\1.11.4\junit-platform-suite-engine-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-suite-commons\1.11.4\junit-platform-suite-commons-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-launcher\1.11.4\junit-platform-launcher-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\DELL\.m2\repository\com\microsoft\playwright\playwright\1.49.0\playwright-1.49.0.jar;C:\Users\DELL\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\DELL\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\DELL\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\DELL\.m2\repository\com\microsoft\playwright\driver\1.49.0\driver-1.49.0.jar;C:\Users\DELL\.m2\repository\com\microsoft\playwright\driver-bundle\1.49.0\driver-bundle-1.49.0.jar;C:\Users\DELL\.m2\repository\io\rest-assured\rest-assured\5.5.0\rest-assured-5.5.0.jar;C:\Users\DELL\.m2\repository\org\apache\groovy\groovy\4.0.22\groovy-4.0.22.jar;C:\Users\DELL\.m2\repository\org\apache\groovy\groovy-xml\4.0.22\groovy-xml-4.0.22.jar;C:\Users\DELL\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\DELL\.m2\repository\org\apache\httpcomponents\httpcore\4.4.13\httpcore-4.4.13.jar;C:\Users\DELL\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\DELL\.m2\repository\commons-codec\commons-codec\1.11\commons-codec-1.11.jar;C:\Users\DELL\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\DELL\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\DELL\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\DELL\.m2\repository\io\rest-assured\json-path\5.5.0\json-path-5.5.0.jar;C:\Users\DELL\.m2\repository\org\apache\groovy\groovy-json\4.0.22\groovy-json-4.0.22.jar;C:\Users\DELL\.m2\repository\io\rest-assured\rest-assured-common\5.5.0\rest-assured-common-5.5.0.jar;C:\Users\DELL\.m2\repository\io\rest-assured\xml-path\5.5.0\xml-path-5.5.0.jar;C:\Users\DELL\.m2\repository\org\apache\commons\commons-lang3\3.11\commons-lang3-3.11.jar;C:\Users\DELL\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\DELL\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\DELL\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Colombo"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-25\bin"/>
+    <property name="sun.java.command" value="C:\Users\DELL\AppData\Local\Temp\surefire1024377284910675412\surefirebooter-20270101150609965_3.jar C:\Users\DELL\AppData\Local\Temp\surefire1024377284910675412 2027-01-01T15-06-09_855-jvmRun1 surefire-20270101150609965_1tmp surefire_0-20270101150609965_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\DELL\Desktop\B22_IT_Group_27\qa-automation\target\test-classes;C:\Users\DELL\Desktop\B22_IT_Group_27\qa-automation\target\classes;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-java\7.20.1\cucumber-java-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-core\7.20.1\cucumber-core-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-gherkin\7.20.1\cucumber-gherkin-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-gherkin-messages\7.20.1\cucumber-gherkin-messages-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\gherkin\28.0.0\gherkin-28.0.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\messages\24.1.0\messages-24.1.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\testng-xml-formatter\0.2.0\testng-xml-formatter-0.2.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\query\12.2.0\query-12.2.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\tag-expressions\6.1.0\tag-expressions-6.1.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-expressions\17.1.0\cucumber-expressions-17.1.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\datatable\7.20.1\datatable-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-plugin\7.20.1\cucumber-plugin-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\docstring\7.20.1\docstring-7.20.1.jar;C:\Users\DELL\.m2\repository\io\cucumber\html-formatter\21.7.0\html-formatter-21.7.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\junit-xml-formatter\0.5.0\junit-xml-formatter-0.5.0.jar;C:\Users\DELL\.m2\repository\io\cucumber\ci-environment\10.0.1\ci-environment-10.0.1.jar;C:\Users\DELL\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-junit-platform-engine\7.20.1\cucumber-junit-platform-engine-7.20.1.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\DELL\.m2\repository\io\cucumber\cucumber-picocontainer\7.20.1\cucumber-picocontainer-7.20.1.jar;C:\Users\DELL\.m2\repository\org\picocontainer\picocontainer\2.15\picocontainer-2.15.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-suite\1.11.4\junit-platform-suite-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-suite-api\1.11.4\junit-platform-suite-api-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-suite-engine\1.11.4\junit-platform-suite-engine-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-suite-commons\1.11.4\junit-platform-suite-commons-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\platform\junit-platform-launcher\1.11.4\junit-platform-launcher-1.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\DELL\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\DELL\.m2\repository\com\microsoft\playwright\playwright\1.49.0\playwright-1.49.0.jar;C:\Users\DELL\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\DELL\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\DELL\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\DELL\.m2\repository\com\microsoft\playwright\driver\1.49.0\driver-1.49.0.jar;C:\Users\DELL\.m2\repository\com\microsoft\playwright\driver-bundle\1.49.0\driver-bundle-1.49.0.jar;C:\Users\DELL\.m2\repository\io\rest-assured\rest-assured\5.5.0\rest-assured-5.5.0.jar;C:\Users\DELL\.m2\repository\org\apache\groovy\groovy\4.0.22\groovy-4.0.22.jar;C:\Users\DELL\.m2\repository\org\apache\groovy\groovy-xml\4.0.22\groovy-xml-4.0.22.jar;C:\Users\DELL\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\DELL\.m2\repository\org\apache\httpcomponents\httpcore\4.4.13\httpcore-4.4.13.jar;C:\Users\DELL\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\DELL\.m2\repository\commons-codec\commons-codec\1.11\commons-codec-1.11.jar;C:\Users\DELL\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\DELL\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\DELL\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\DELL\.m2\repository\io\rest-assured\json-path\5.5.0\json-path-5.5.0.jar;C:\Users\DELL\.m2\repository\org\apache\groovy\groovy-json\4.0.22\groovy-json-4.0.22.jar;C:\Users\DELL\.m2\repository\io\rest-assured\rest-assured-common\5.5.0\rest-assured-common-5.5.0.jar;C:\Users\DELL\.m2\repository\io\rest-assured\xml-path\5.5.0\xml-path-5.5.0.jar;C:\Users\DELL\.m2\repository\org\apache\commons\commons-lang3\3.11\commons-lang3-3.11.jar;C:\Users\DELL\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\DELL\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\DELL\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\DELL"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-25"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\DELL\Desktop\B22_IT_Group_27\qa-automation"/>
+    <property name="style.color" value="never"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\DELL\AppData\Local\Temp\surefire1024377284910675412\surefirebooter-20270101150609965_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.1+8-LTS-27"/>
+    <property name="user.name" value="DELL"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\DELL\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\DELL\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.1"/>
+    <property name="cucumber.filter.tags" value="@catalog225114N and @api"/>
+    <property name="user.dir" value="C:\Users\DELL\Desktop\B22_IT_Group_27\qa-automation"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="baseUrl" value="http://127.0.0.1:18080"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-25\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Users\DELL\.codex\tmp\arg0-windows\codex-arg0T3nNsx;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\nodejs\;C:\Program Files\Java\jdk-25\bin;C:\Program Files\dotnet\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Git\cmd;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\ProgramData\chocolatey\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.12\bin;C:\Program Files\Microsoft VS Code\bin;C:\Program Files\GitHub CLI\;C:\Program Files\Microsoft VS Code\bin\copilot-shim;C:\Program Files\WSL\;C:\Users\DELL\Downloads\flutter_windows_3.38.9-stable\flutter\bin;C:\Users\DELL\Desktop\Microsoft VS Code\bin;C:\Program Files\Apache\apache-maven-3.9.12-bin;C:\Users\DELL\AppData\Local\Programs\Antigravity\bin;C:\Users\DELL\AppData\Local\Microsoft\WindowsApps;C:\Users\DELL\AppData\Local\Python\bin;C:\Users\DELL\AppData\Local\Microsoft\WinGet\Packages\MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\llvm-mingw-20260616-ucrt-x86_64\bin;;c:\Users\DELL\.vscode\extensions\openai.chatgpt-26.1218.102019-win32-x64\bin\windows-x86_64;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="25.0.1+8-LTS-27"/>
+    <property name="stdin.encoding" value="Cp1252"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="M1_API_001 Verify Guest can retrieve catalog plants when sending a request without a token" classname="Plant Catalog and Public API Access for 225114N" time="2.175">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_001
+Scenario: M1_API_001 Verify Guest can retrieve catalog plants when sending a request without a token &amp#27;[90m# features/api/catalog_225114N.feature:5&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                      &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[{"id":298,"name":"Fern Alpha 0b6b5aec","categoryId":287,"categoryName":"Ferns0b6","parentCategoryName":"Indoor0b6","categoryPath":"Indoor0b6 > Ferns0b6","price":120.50,"stockStatus":"OUT_OF_STOCK","stockLabel":"Out of Stock","availableQuantity":null,"canBuy":false},{"id":296,"name":"Fern Beta 0b6b5aec","categoryId":287,"categoryName":"Ferns0b6","parentCategoryName":"Indoor0b6","categoryPath":"Indoor0b6 > Ferns0b6","price":80.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 1 left","availableQuantity":1,"canBuy":true},{"id":295,"name":"Moss Gamma 0b6b5aec","categoryId":286,"categoryName":"Mosses0b6","parentCategoryName":"Indoor0b6","categoryPath":"Indoor0b6 > Mosses0b6","price":90.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 4 left","availableQuantity":4,"canBuy":true},{"id":297,"name":"Rose Delta 0b6b5aec","categoryId":285,"categoryName":"Roses0b6","parentCategoryName":"Outdoor0b6","categoryPath":"Outdoor0b6 > Roses0b6","price":150.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true}],"page":1,"size":12,"totalElements":4,"totalPages":1,"first":true,"last":true}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants without parameters&amp#27;[0m                                 &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlants()&amp#27;[0m
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                                    &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                           &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plants are in order &amp#27;[0m&amp#27;[32m&amp#27;[1m"Fern Alpha, Fern Beta, Moss Gamma, Rose Delta"&amp#27;[0m         &amp#27;[90m# com.group.steps.Catalog225114NSteps.orderedPlants(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_002 Verify Guest can retrieve matching catalog plants when search uses a partial uppercase name" classname="Plant Catalog and Public API Access for 225114N" time="0.562">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_002
+Scenario: M1_API_002 Verify Guest can retrieve matching catalog plants when search uses a partial uppercase name &amp#27;[90m# features/api/catalog_225114N.feature:13&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                                  &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[{"id":302,"name":"Fern Alpha 385fafb0","categoryId":292,"categoryName":"Ferns385","parentCategoryName":"Indoor385","categoryPath":"Indoor385 > Ferns385","price":120.50,"stockStatus":"OUT_OF_STOCK","stockLabel":"Out of Stock","availableQuantity":null,"canBuy":false},{"id":300,"name":"Fern Beta 385fafb0","categoryId":292,"categoryName":"Ferns385","parentCategoryName":"Indoor385","categoryPath":"Indoor385 > Ferns385","price":80.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 1 left","availableQuantity":1,"canBuy":true}],"page":1,"size":12,"totalElements":2,"totalPages":1,"first":true,"last":true}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants with these parameters&amp#27;[0m                                          &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithParameters(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | search | FERN |
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                                                &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                                       &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plants are exactly &amp#27;[0m&amp#27;[32m&amp#27;[1m"Fern Alpha, Fern Beta"&amp#27;[0m                                              &amp#27;[90m# com.group.steps.Catalog225114NSteps.unorderedPlants(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_003 Verify Guest can retrieve an empty catalog when search matches no plant name" classname="Plant Catalog and Public API Access for 225114N" time="0.604">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_003
+Scenario: M1_API_003 Verify Guest can retrieve an empty catalog when search matches no plant name &amp#27;[90m# features/api/catalog_225114N.feature:22&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                   &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[],"page":1,"size":12,"totalElements":0,"totalPages":0,"first":true,"last":true}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants with these parameters&amp#27;[0m                           &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithParameters(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | search | m1_no_match_937 |
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                                 &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                        &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plant page contains &amp#27;[0m&amp#27;[32m&amp#27;[1m0&amp#27;[0m&amp#27;[32m records&amp#27;[0m                                            &amp#27;[90m# com.group.steps.Catalog225114NSteps.apiPageCount(int)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_004 Verify Guest can retrieve plants across sub-categories when filtering by main category ID" classname="Plant Catalog and Public API Access for 225114N" time="0.475">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_004
+Scenario: M1_API_004 Verify Guest can retrieve plants across sub-categories when filtering by main category ID &amp#27;[90m# features/api/catalog_225114N.feature:31&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                                &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[{"id":310,"name":"Fern Alpha 618c0670","categoryId":302,"categoryName":"Ferns618","parentCategoryName":"Indoor618","categoryPath":"Indoor618 > Ferns618","price":120.50,"stockStatus":"OUT_OF_STOCK","stockLabel":"Out of Stock","availableQuantity":null,"canBuy":false},{"id":308,"name":"Fern Beta 618c0670","categoryId":302,"categoryName":"Ferns618","parentCategoryName":"Indoor618","categoryPath":"Indoor618 > Ferns618","price":80.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 1 left","availableQuantity":1,"canBuy":true},{"id":307,"name":"Moss Gamma 618c0670","categoryId":301,"categoryName":"Mosses618","parentCategoryName":"Indoor618","categoryPath":"Indoor618 > Mosses618","price":90.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 4 left","availableQuantity":4,"canBuy":true}],"page":1,"size":12,"totalElements":3,"totalPages":1,"first":true,"last":true}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants in category &amp#27;[0m&amp#27;[32m&amp#27;[1m"Indoor"&amp#27;[0m                                         &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsByCategory(java.lang.String)&amp#27;[0m
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                                              &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                                     &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plants are exactly &amp#27;[0m&amp#27;[32m&amp#27;[1m"Fern Alpha, Fern Beta, Moss Gamma"&amp#27;[0m                                &amp#27;[90m# com.group.steps.Catalog225114NSteps.unorderedPlants(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_005 Verify Guest can retrieve only matching plants when filtering by sub-category ID" classname="Plant Catalog and Public API Access for 225114N" time="0.567">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_005
+Scenario: M1_API_005 Verify Guest can retrieve only matching plants when filtering by sub-category ID &amp#27;[90m# features/api/catalog_225114N.feature:39&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                       &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[{"id":314,"name":"Fern Alpha dc87bb39","categoryId":307,"categoryName":"Fernsdc8","parentCategoryName":"Indoordc8","categoryPath":"Indoordc8 > Fernsdc8","price":120.50,"stockStatus":"OUT_OF_STOCK","stockLabel":"Out of Stock","availableQuantity":null,"canBuy":false},{"id":312,"name":"Fern Beta dc87bb39","categoryId":307,"categoryName":"Fernsdc8","parentCategoryName":"Indoordc8","categoryPath":"Indoordc8 > Fernsdc8","price":80.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 1 left","availableQuantity":1,"canBuy":true}],"page":1,"size":12,"totalElements":2,"totalPages":1,"first":true,"last":true}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants in category &amp#27;[0m&amp#27;[32m&amp#27;[1m"Ferns"&amp#27;[0m                                 &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsByCategory(java.lang.String)&amp#27;[0m
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                                     &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                            &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plants are exactly &amp#27;[0m&amp#27;[32m&amp#27;[1m"Fern Alpha, Fern Beta"&amp#27;[0m                                   &amp#27;[90m# com.group.steps.Catalog225114NSteps.unorderedPlants(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_006 Verify Guest can retrieve plants in descending price order when specifying price sorting" classname="Plant Catalog and Public API Access for 225114N" time="0.527">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_006
+Scenario: M1_API_006 Verify Guest can retrieve plants in descending price order when specifying price sorting &amp#27;[90m# features/api/catalog_225114N.feature:47&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                               &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[{"id":317,"name":"Rose Delta 197f6293","categoryId":310,"categoryName":"Roses197","parentCategoryName":"Outdoor197","categoryPath":"Outdoor197 > Roses197","price":150.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":318,"name":"Fern Alpha 197f6293","categoryId":312,"categoryName":"Ferns197","parentCategoryName":"Indoor197","categoryPath":"Indoor197 > Ferns197","price":120.50,"stockStatus":"OUT_OF_STOCK","stockLabel":"Out of Stock","availableQuantity":null,"canBuy":false},{"id":315,"name":"Moss Gamma 197f6293","categoryId":311,"categoryName":"Mosses197","parentCategoryName":"Indoor197","categoryPath":"Indoor197 > Mosses197","price":90.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 4 left","availableQuantity":4,"canBuy":true},{"id":316,"name":"Fern Beta 197f6293","categoryId":312,"categoryName":"Ferns197","parentCategoryName":"Indoor197","categoryPath":"Indoor197 > Ferns197","price":80.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 1 left","availableQuantity":1,"canBuy":true}],"page":1,"size":12,"totalElements":4,"totalPages":1,"first":true,"last":true}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants with these parameters&amp#27;[0m                                       &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithParameters(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | sortBy  | price |
+    | sortDir | desc  |
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                                             &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                                    &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plants are in order &amp#27;[0m&amp#27;[32m&amp#27;[1m"Rose Delta, Fern Alpha, Moss Gamma, Fern Beta"&amp#27;[0m                  &amp#27;[90m# com.group.steps.Catalog225114NSteps.orderedPlants(java.lang.String)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plant prices descend as &amp#27;[0m&amp#27;[32m&amp#27;[1m"150.00, 120.50, 90.00, 80.00"&amp#27;[0m                               &amp#27;[90m# com.group.steps.Catalog225114NSteps.orderedPrices(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_007 Verify Guest can retrieve a default page of 12 plants when 13 plants exist" classname="Plant Catalog and Public API Access for 225114N" time="0.708">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_007
+Scenario: M1_API_007 Verify Guest can retrieve a default page of 12 plants when 13 plants exist &amp#27;[90m# features/api/catalog_225114N.feature:58&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N thirteen-plant catalog&amp#27;[0m                                             &amp#27;[90m# com.group.steps.Catalog225114NSteps.thirteenPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[{"id":331,"name":"M1 Plant 01 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":330,"name":"M1 Plant 02 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":329,"name":"M1 Plant 03 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":328,"name":"M1 Plant 04 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":327,"name":"M1 Plant 05 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":326,"name":"M1 Plant 06 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":325,"name":"M1 Plant 07 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":324,"name":"M1 Plant 08 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":323,"name":"M1 Plant 09 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":322,"name":"M1 Plant 10 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":321,"name":"M1 Plant 11 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true},{"id":320,"name":"M1 Plant 12 dc2970c1","categoryId":314,"categoryName":"Fernsdc2","parentCategoryName":"Indoordc2","categoryPath":"Indoordc2 > Fernsdc2","price":50.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true}],"page":1,"size":12,"totalElements":13,"totalPages":2,"first":true,"last":false}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants without parameters&amp#27;[0m                            &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlants()&amp#27;[0m
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                               &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                      &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plant page contains &amp#27;[0m&amp#27;[32m&amp#27;[1m12&amp#27;[0m&amp#27;[32m records&amp#27;[0m                                         &amp#27;[90m# com.group.steps.Catalog225114NSteps.apiPageCount(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plant response is page &amp#27;[0m&amp#27;[32m&amp#27;[1m1&amp#27;[0m&amp#27;[32m of &amp#27;[0m&amp#27;[32m&amp#27;[1m2&amp#27;[0m&amp#27;[32m with size &amp#27;[0m&amp#27;[32m&amp#27;[1m12&amp#27;[0m&amp#27;[32m and &amp#27;[0m&amp#27;[32m&amp#27;[1m13&amp#27;[0m&amp#27;[32m total plants&amp#27;[0m         &amp#27;[90m# com.group.steps.Catalog225114NSteps.apiPagination(int,int,int,int)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_008 Verify Guest can retrieve one plant when requesting the minimum page size" classname="Plant Catalog and Public API Access for 225114N" time="0.547">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_008
+Scenario: M1_API_008 Verify Guest can retrieve one plant when requesting the minimum page size &amp#27;[90m# features/api/catalog_225114N.feature:67&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[{"id":335,"name":"Fern Alpha 95b4de58","categoryId":319,"categoryName":"Ferns95b","parentCategoryName":"Indoor95b","categoryPath":"Indoor95b > Ferns95b","price":120.50,"stockStatus":"OUT_OF_STOCK","stockLabel":"Out of Stock","availableQuantity":null,"canBuy":false}],"page":1,"size":1,"totalElements":4,"totalPages":4,"first":true,"last":false}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants with these parameters&amp#27;[0m                        &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithParameters(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | page | 1 |
+    | size | 1 |
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                              &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                     &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plants are exactly &amp#27;[0m&amp#27;[32m&amp#27;[1m"Fern Alpha"&amp#27;[0m                                       &amp#27;[90m# com.group.steps.Catalog225114NSteps.unorderedPlants(java.lang.String)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plant response is page &amp#27;[0m&amp#27;[32m&amp#27;[1m1&amp#27;[0m&amp#27;[32m of &amp#27;[0m&amp#27;[32m&amp#27;[1m4&amp#27;[0m&amp#27;[32m with size &amp#27;[0m&amp#27;[32m&amp#27;[1m1&amp#27;[0m&amp#27;[32m and &amp#27;[0m&amp#27;[32m&amp#27;[1m4&amp#27;[0m&amp#27;[32m total plants&amp#27;[0m          &amp#27;[90m# com.group.steps.Catalog225114NSteps.apiPagination(int,int,int,int)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_009 Verify Guest cannot retrieve a catalog page when requesting page zero" classname="Plant Catalog and Public API Access for 225114N" time="0.533">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_009
+Scenario: M1_API_009 Verify Guest cannot retrieve a catalog page when requesting page zero &amp#27;[90m# features/api/catalog_225114N.feature:78&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                            &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 400
+    {"success":false,"message":"Page must be 1 or greater"}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants with these parameters&amp#27;[0m                    &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithParameters(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | page | 0 |
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m400&amp#27;[0m                                                          &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports failure&amp#27;[0m                                                 &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseFailure()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe response message is &amp#27;[0m&amp#27;[32m&amp#27;[1m"Page must be 1 or greater"&amp#27;[0m                                  &amp#27;[90m# com.group.steps.CommonSteps.theResponseMessageIs(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_010 Verify Guest cannot retrieve a catalog page when requesting size 101" classname="Plant Catalog and Public API Access for 225114N" time="0.529">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_010
+Scenario: M1_API_010 Verify Guest cannot retrieve a catalog page when requesting size 101 &amp#27;[90m# features/api/catalog_225114N.feature:87&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                           &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 400
+    {"success":false,"message":"Size must be between 1 and 100"}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants with these parameters&amp#27;[0m                   &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithParameters(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | size | 101 |
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m400&amp#27;[0m                                                         &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports failure&amp#27;[0m                                                &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseFailure()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe response message is &amp#27;[0m&amp#27;[32m&amp#27;[1m"Size must be between 1 and 100"&amp#27;[0m                            &amp#27;[90m# com.group.steps.CommonSteps.theResponseMessageIs(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_011 Verify Guest cannot retrieve a sorted catalog when specifying an unsupported sort field" classname="Plant Catalog and Public API Access for 225114N" time="0.453">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_011
+Scenario: M1_API_011 Verify Guest cannot retrieve a sorted catalog when specifying an unsupported sort field &amp#27;[90m# features/api/catalog_225114N.feature:96&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                              &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 400
+    {"success":false,"message":"Invalid sortBy value. Allowed: name, price"}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants with these parameters&amp#27;[0m                                      &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithParameters(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | sortBy | stock |
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m400&amp#27;[0m                                                                            &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports failure&amp#27;[0m                                                                   &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseFailure()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe response message is &amp#27;[0m&amp#27;[32m&amp#27;[1m"Invalid sortBy value. Allowed: name, price"&amp#27;[0m                                   &amp#27;[90m# com.group.steps.CommonSteps.theResponseMessageIs(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_012 Verify Guest cannot retrieve a sorted catalog when specifying an invalid sort direction" classname="Plant Catalog and Public API Access for 225114N" time="0.545">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_012
+Scenario: M1_API_012 Verify Guest cannot retrieve a sorted catalog when specifying an invalid sort direction &amp#27;[90m# features/api/catalog_225114N.feature:105&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                              &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 400
+    {"success":false,"message":"Invalid sortDir value. Allowed: asc, desc"}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants with these parameters&amp#27;[0m                                      &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithParameters(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | sortDir | up |
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m400&amp#27;[0m                                                                            &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports failure&amp#27;[0m                                                                   &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseFailure()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe response message is &amp#27;[0m&amp#27;[32m&amp#27;[1m"Invalid sortDir value. Allowed: asc, desc"&amp#27;[0m                                    &amp#27;[90m# com.group.steps.CommonSteps.theResponseMessageIs(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_013 Verify Guest can retrieve an empty catalog page when requesting a page beyond the last page" classname="Plant Catalog and Public API Access for 225114N" time="0.444">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_013
+Scenario: M1_API_013 Verify Guest can retrieve an empty catalog page when requesting a page beyond the last page &amp#27;[90m# features/api/catalog_225114N.feature:114&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                                  &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[],"page":2,"size":12,"totalElements":4,"totalPages":1,"first":false,"last":true}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public plants with these parameters&amp#27;[0m                                          &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithParameters(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | page | 2  |
+    | size | 12 |
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                                                &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                                       &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plant page contains &amp#27;[0m&amp#27;[32m&amp#27;[1m0&amp#27;[0m&amp#27;[32m records&amp#27;[0m                                                           &amp#27;[90m# com.group.steps.Catalog225114NSteps.apiPageCount(int)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_014 Verify Guest can retrieve main categories and their sub-categories when requesting catalog filters" classname="Plant Catalog and Public API Access for 225114N" time="0.547">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_014
+Scenario: M1_API_014 Verify Guest can retrieve main categories and their sub-categories when requesting catalog filters &amp#27;[90m# features/api/catalog_225114N.feature:124&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                                         &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    HTTP 200
+    {"success":true,"message":"Categories retrieved successfully","data":[{"id":346,"name":"Indoora07","subCategories":[{"id":349,"name":"Fernsa07"},{"id":348,"name":"Mossesa07"}]},{"id":345,"name":"Outdoora07","subCategories":[{"id":347,"name":"Rosesa07"}]}]}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32ma guest requests the 225114N public categories&amp#27;[0m                                                                   &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicCategories()&amp#27;[0m
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                                                       &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                                              &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public category hierarchy is alphabetical&amp#27;[0m                                                             &amp#27;[90m# com.group.steps.Catalog225114NSteps.categoryHierarchy(io.cucumber.datatable.DataTable)&amp#27;[0m
+    | Indoor  | Ferns, Mosses |
+    | Outdoor | Roses         |
+]]></system-out>
+  </testcase>
+  <testcase name="M1_API_015 Verify Guest can retrieve catalog data when sending an invalid bearer token" classname="Plant Catalog and Public API Access for 225114N" time="0.485">
+    <system-out><![CDATA[
+@catalog225114N @api @M1_API_015
+Scenario: M1_API_015 Verify Guest can retrieve catalog data when sending an invalid bearer token   &amp#27;[90m# features/api/catalog_225114N.feature:134&amp#27;[0m
+  &amp#27;[32mGiven &amp#27;[0m&amp#27;[32mthe isolated 225114N four-plant catalog&amp#27;[0m                                                    &amp#27;[90m# com.group.steps.Catalog225114NSteps.fourPlants()&amp#27;[0m
+
+    Guest HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[{"id":363,"name":"Fern Alpha 0cdc918c","categoryId":354,"categoryName":"Ferns0cd","parentCategoryName":"Indoor0cd","categoryPath":"Indoor0cd > Ferns0cd","price":120.50,"stockStatus":"OUT_OF_STOCK","stockLabel":"Out of Stock","availableQuantity":null,"canBuy":false},{"id":361,"name":"Fern Beta 0cdc918c","categoryId":354,"categoryName":"Ferns0cd","parentCategoryName":"Indoor0cd","categoryPath":"Indoor0cd > Ferns0cd","price":80.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 1 left","availableQuantity":1,"canBuy":true},{"id":360,"name":"Moss Gamma 0cdc918c","categoryId":353,"categoryName":"Mosses0cd","parentCategoryName":"Indoor0cd","categoryPath":"Indoor0cd > Mosses0cd","price":90.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 4 left","availableQuantity":4,"canBuy":true},{"id":362,"name":"Rose Delta 0cdc918c","categoryId":352,"categoryName":"Roses0cd","parentCategoryName":"Outdoor0cd","categoryPath":"Outdoor0cd > Roses0cd","price":150.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true}],"page":1,"size":12,"totalElements":4,"totalPages":1,"first":true,"last":true}}
+
+
+    HTTP 200
+    {"success":true,"message":"Plants retrieved successfully","data":{"content":[{"id":363,"name":"Fern Alpha 0cdc918c","categoryId":354,"categoryName":"Ferns0cd","parentCategoryName":"Indoor0cd","categoryPath":"Indoor0cd > Ferns0cd","price":120.50,"stockStatus":"OUT_OF_STOCK","stockLabel":"Out of Stock","availableQuantity":null,"canBuy":false},{"id":361,"name":"Fern Beta 0cdc918c","categoryId":354,"categoryName":"Ferns0cd","parentCategoryName":"Indoor0cd","categoryPath":"Indoor0cd > Ferns0cd","price":80.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 1 left","availableQuantity":1,"canBuy":true},{"id":360,"name":"Moss Gamma 0cdc918c","categoryId":353,"categoryName":"Mosses0cd","parentCategoryName":"Indoor0cd","categoryPath":"Indoor0cd > Mosses0cd","price":90.00,"stockStatus":"LOW_STOCK","stockLabel":"Only 4 left","availableQuantity":4,"canBuy":true},{"id":362,"name":"Rose Delta 0cdc918c","categoryId":352,"categoryName":"Roses0cd","parentCategoryName":"Outdoor0cd","categoryPath":"Outdoor0cd > Roses0cd","price":150.00,"stockStatus":"IN_STOCK","stockLabel":"In Stock","availableQuantity":null,"canBuy":true}],"page":1,"size":12,"totalElements":4,"totalPages":1,"first":true,"last":true}}
+
+  &amp#27;[32mWhen &amp#27;[0m&amp#27;[32mthe 225114N public plants are requested as a guest and with bearer token &amp#27;[0m&amp#27;[32m&amp#27;[1m"m1-invalid-token"&amp#27;[0m &amp#27;[90m# com.group.steps.Catalog225114NSteps.publicPlantsWithInvalidToken(java.lang.String)&amp#27;[0m
+  &amp#27;[32mThen &amp#27;[0m&amp#27;[32mthe response status is &amp#27;[0m&amp#27;[32m&amp#27;[1m200&amp#27;[0m                                                                  &amp#27;[90m# com.group.steps.CommonSteps.theResponseStatusIs(int)&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N response reports success&amp#27;[0m                                                         &amp#27;[90m# com.group.steps.Catalog225114NSteps.responseSuccess()&amp#27;[0m
+  &amp#27;[32mAnd &amp#27;[0m&amp#27;[32mthe 225114N public plant records equal the guest response&amp#27;[0m                                    &amp#27;[90m# com.group.steps.Catalog225114NSteps.samePublicRecords()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Admin logs in with valid credentials" classname="M1 Login API (SRS 5, 3.4)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Wrong password is rejected" classname="M1 Login API (SRS 5, 3.4)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A client cannot log in to the Admin App" classname="M1 Login API (SRS 5, 3.4)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="An admin cannot log in to the Client App" classname="M1 Login API (SRS 5, 3.4)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A main category is created with a valid name" classname="M2 Category Management API (SRS 6.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A duplicate name is rejected, ignoring upper and lower case" classname="M2 Category Management API (SRS 6.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Example #1.1" classname="Examples" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Example #1.2" classname="Examples" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A price above 10000.00 is rejected" classname="M3 Plant Management API (SRS 6.4.2)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A price of 0 is rejected" classname="M3 Plant Management API (SRS 6.4.2)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="An admin sale reduces the plant stock" classname="M4 Sales and purchases API (SRS 6.5.2, 7.5)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Selling more than the stock is refused" classname="M4 Sales and purchases API (SRS 6.5.2, 7.5)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Selling a plant that has no stock is refused" classname="M4 Sales and purchases API (SRS 6.5.2, 7.5)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A client purchase reduces the plant stock" classname="M4 Sales and purchases API (SRS 6.5.2, 7.5)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A guest registers a new client account" classname="M5 Registration API (SRS 7.2, 4.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="An extra role field cannot create an admin account" classname="M5 Registration API (SRS 7.2, 4.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="The username is unique, ignoring upper and lower case" classname="M5 Registration API (SRS 7.2, 4.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A client registered through the API can log in" classname="M5 Registration API (SRS 7.2, 4.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A plant with no stock is reported as out of stock" classname="M6 Public catalog API (SRS 7.3, 7.4)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="An unknown plant id returns not found" classname="M6 Public catalog API (SRS 7.3, 7.4)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_001 Verify Guest can view plant cards when opening the Plant Catalog" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_002 Verify Client can view matching plants when searching by partial name in uppercase" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_003 Verify Guest can see the empty result message when searching for a nonexistent plant" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_004 Verify Guest can view plants from all sub-categories when selecting a main category" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_005 Verify Guest can view only plants in a sub-category when selecting Ferns" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_006 Verify Guest can view plants in ascending name order when opening the catalog with default sorting" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_007 Verify Client can view plants in descending price order when selecting Price descending" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_008 Verify Guest can view 12 plants on the first page when 13 plants exist" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_009 Verify Guest can view the remaining plant when navigating to page 2 of a 13-plant catalog" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_010 Verify Client can see the red Out of Stock badge when a catalog plant has zero stock" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_011 Verify Client can see the orange Only 1 left badge when a catalog plant has one unit in stock" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_012 Verify Client can see the orange Only 4 left badge when a catalog plant has four units in stock" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_013 Verify Client can see the green In Stock badge when a catalog plant has five units in stock" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_014 Verify Client cannot select Buy when a catalog plant has zero stock" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="M1_UI_015 Verify Guest can see a price with two decimal places when a plant has a whole-number price" classname="Plant Catalog browser access for 225114N" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Admin logs in and sees the Dashboard" classname="M1 Admin login page (SRS 5, 6.1)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Wrong password shows an error message" classname="M1 Admin login page (SRS 5, 6.1)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Logout shows the success message" classname="M1 Admin login page (SRS 5, 6.1)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Adding a category with an empty name shows a validation message" classname="M2 Category pages and Dashboard (SRS 6.2, 6.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Adding a category with a valid name shows the success message" classname="M2 Category pages and Dashboard (SRS 6.2, 6.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="The View users link on the Dashboard opens the Users page" classname="M2 Category pages and Dashboard (SRS 6.2, 6.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Deactivating a client shows the success message and the Inactive status" classname="M5 User Management page (SRS 6.6)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Cancel in the Deactivate dialog keeps the client Active" classname="M5 User Management page (SRS 6.6)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="A plant with no stock shows Out of Stock and a disabled Buy button" classname="M6 Plant Catalog page (SRS 7.3)" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=( @catalog225114N and @api )&apos; did not match this scenario"/>
+  </testcase>
+</testsuite>
