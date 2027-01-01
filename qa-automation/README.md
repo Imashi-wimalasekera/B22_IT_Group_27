@@ -9,8 +9,8 @@ Automated API and UI tests for the QA Training App (SRS v2.2) using
 |---|---|---|---|
 | 1 | Login, access control | `api/m1_auth.feature` | `ui/m1_login.feature` |
 | 2 | Dashboard, Categories | `api/m2_categories.feature` | `ui/m2_categories.feature` |
-| 3 | Plants | `api/m3_plants.feature` | (add) |
-| 4 | Sales, Buy Plant | `api/m4_sales.feature` | (add) |
+| 3 | Plants | `api/m3_plants.feature` |  |
+| 4 | Sales, Buy Plant | `api/m4_sales.feature` |  |
 | 5 | Users, Registration (30 spreadsheet cases, plus 2 supplemental API regressions) | `api/m5_registration.feature` | `ui/m5_users.feature` |
 | 6 | Catalog, Details, My Purchases | `api/m6_catalog.feature` | `ui/m6_catalog.feature` |
 
@@ -40,8 +40,8 @@ mvn test '-Dcucumber.filter.tags=not @known'      # the "gate": all except known
 mvn test '-Dcucumber.filter.tags=@known'          # only the known-bug scenarios
 mvn test '-Dheadless=false'                       # watch the browser
 mvn test '-DbaseUrl=http://other-host:8080'       # another server
-mvn test '-Dcucumber.filter.tags=@BUG-001'        # to run specific bug
-mvn test '-Dcucumber.filter.name=.*M5-API-002.*'  # run specific test case 
+mvn test '-Dcucumber.filter.tags=@BUG-001'        # to run a specific bug
+mvn test '-Dcucumber.filter.name=.*M5-API-002.*'  # run a specific test case 
 ```
 
 In PowerShell, quote the entire `-Dproperty=value` argument as shown above, not only the value.
@@ -88,9 +88,9 @@ Start Jenkins on port 8081 (`java -jar jenkins.war --httpPort=8081`) because the
 
 | Member | Index no. | Module |
 |---|---|---|
-| 1 | | Login, access control |
-| 2 | | Dashboard, Categories |
-| 3 | | Plants |
-| 4 | | Sales, Buy Plant |
-| 5 | | Users, Registration |
-| 6 | | Catalog, Details, My Purchases |
+| 1 | 225114N | Login, access control |
+| 2 | 224202B | Dashboard, Categories |
+| 3 | 224009N | Plants |
+| 4 | 225106R | Sales, Buy Plant |
+| 5 | 224219H | Users, Registration |
+| 6 | 224085P | Catalog, Details, My Purchases |
