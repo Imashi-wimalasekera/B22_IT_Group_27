@@ -9,8 +9,8 @@ Automated API and UI tests for the QA Training App (SRS v2.2) using
 |---|---|---|---|
 | 1 | Login, access control | `api/m1_auth.feature` | `ui/m1_login.feature` |
 | 2 | Dashboard, Categories | `api/m2_categories.feature` | `ui/m2_categories.feature` |
-| 3 | Plants | `api/m3_plants.feature` |  |
-| 4 | Sales, Buy Plant | `api/m4_sales.feature` |  |
+| 3 | Plants | `api/m3_plants.feature` | `ui/m3_plants.feature` |
+| 4 | Sales, Buy Plant | `api/m4_sales.feature` | (add) |
 | 5 | Users, Registration (30 spreadsheet cases, plus 2 supplemental API regressions) | `api/m5_registration.feature` | `ui/m5_users.feature` |
 | 6 | Catalog, Details, My Purchases | `api/m6_catalog.feature` | `ui/m6_catalog.feature` |
 
@@ -35,13 +35,14 @@ The `chromium` argument is intentional; omitting it asks Playwright to install a
 ```
 mvn test                                          # everything
 mvn test '-Dcucumber.filter.tags=@smoke'          # smoke set
+mvn test '-Dcucumber.filter.tags=@m3'             # Member 3 API and UI tests
 mvn test '-Dcucumber.filter.tags=@m5'             # one member's module
 mvn test '-Dcucumber.filter.tags=not @known'      # the "gate": all except known bugs
 mvn test '-Dcucumber.filter.tags=@known'          # only the known-bug scenarios
 mvn test '-Dheadless=false'                       # watch the browser
 mvn test '-DbaseUrl=http://other-host:8080'       # another server
 mvn test '-Dcucumber.filter.tags=@BUG-001'        # to run a specific bug
-mvn test '-Dcucumber.filter.name=.*M5-API-002.*'  # run a specific test case 
+mvn test '-Dcucumber.filter.name=.*M5-API-002.*'  # run a specific test case
 ```
 
 In PowerShell, quote the entire `-Dproperty=value` argument as shown above, not only the value.

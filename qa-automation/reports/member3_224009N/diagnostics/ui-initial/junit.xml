@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="224009N" tests="15" failures="2"><testcase name="M3-UI-001" classname="Admin adds a plant with valid details and a one-decimal price" time="19.1328455" timestamp="2027-01-01T11:53:55.425Z" /><testcase name="M3-UI-002" classname="Empty Add Plant form shows required field messages" time="3.3429855" timestamp="2027-01-01T11:54:14.615Z" /><testcase name="M3-UI-003" classname="Plant names longer than 25 characters are rejected" time="3.3099919" timestamp="2027-01-01T11:54:17.979Z" /><testcase name="M3-UI-004" classname="Plant names are unique regardless of letter case" time="3.2100095" timestamp="2027-01-01T11:54:21.312Z" /><testcase name="M3-UI-005" classname="Prices above 10000.00 are rejected" time="3.4382619" timestamp="2027-01-01T11:54:24.537Z" /><testcase name="M3-UI-006" classname="A plant can be added at the maximum price" time="9.2105483" timestamp="2027-01-01T11:54:28.002Z"><failure>org.opentest4j.AssertionFailedError: Locator expected to have text: 10000.00
+Received: 10,000.00
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("#plants-body tr").filter(new Locator.FilterOptions().setHas(getByText("M3 Max Price", new Page.GetByTextOptions().setExact(true)))).locator("td").nth(2)
+    9 × locator resolved to &lt;td class="plant-price text-end"&gt;10,000.00&lt;/td&gt;
+      - unexpected value "10,000.00"
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:51)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
+	at com.microsoft.playwright.impl.LocatorAssertionsImpl.hasText(LocatorAssertionsImpl.java:254)
+	at com.microsoft.playwright.assertions.LocatorAssertions.hasText(LocatorAssertions.java:1741)
+	at com.group.steps.Member3UiSteps.created(Member3UiSteps.java:133)
+	at ✽.the Plants page shows the created plant with price "10000.00" and quantity 1(classpath:features/ui/m3_plants.feature:57)
+</failure></testcase><testcase name="M3-UI-007" classname="Prices with more than two significant decimal places are rejected" time="3.5419596" timestamp="2027-01-01T11:54:37.245Z" /><testcase name="M3-UI-008" classname="Negative plant quantities are rejected" time="3.0677805" timestamp="2027-01-01T11:54:40.797Z" /><testcase name="M3-UI-009" classname="The Add Plant category dropdown contains sub-categories but not main categories" time="3.3011299" timestamp="2027-01-01T11:54:43.875Z" /><testcase name="M3-UI-010" classname="Admin can update a plant price" time="3.9945803" timestamp="2027-01-01T11:54:47.182Z" /><testcase name="M3-UI-011" classname="Editing an unknown plant displays Plant not found" time="2.802654" timestamp="2027-01-01T11:54:51.187Z" /><testcase name="M3-UI-012" classname="Low stock badge is shown below five but not at five" time="8.5996481" timestamp="2027-01-01T11:54:53.996Z"><failure>org.opentest4j.AssertionFailedError: Locator expected to have count: 0
+Received: 1
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("#plants-body tr").filter(new Locator.FilterOptions().setHas(getByText("M3 Five Stock", new Page.GetByTextOptions().setExact(true)))).locator(".badge-low")
+    9 × locator resolved to 1 element
+      - unexpected value "1"
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:51)
+	at com.microsoft.playwright.impl.LocatorAssertionsImpl.hasCount(LocatorAssertionsImpl.java:186)
+	at com.microsoft.playwright.assertions.LocatorAssertions.hasCount(LocatorAssertions.java:1510)
+	at com.group.steps.Member3UiSteps.badges(Member3UiSteps.java:195)
+	at ✽.only the plant with quantity 4 shows the Low badge(classpath:features/ui/m3_plants.feature:105)
+</failure></testcase><testcase name="M3-UI-013" classname="Deleting an unsold plant requires confirmation and removes it" time="3.8655337" timestamp="2027-01-01T11:55:02.603Z" /><testcase name="M3-UI-014" classname="A plant with sales records cannot be deleted" time="4.6527687" timestamp="2027-01-01T11:55:06.474Z" /><testcase name="M3-UI-015" classname="Filtering by a main category shows plants from all its sub-categories" time="3.1835954" timestamp="2027-01-01T11:55:11.138Z" /></testsuite>

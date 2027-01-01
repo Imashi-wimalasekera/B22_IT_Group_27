@@ -6,6 +6,7 @@ import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import io.restassured.response.Response;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -34,6 +35,18 @@ public class TestContext {
     public List<Integer> categoryIds;
     public List<String> parentOptionsOnAdd;
     public List<String> parentOptionsOnEdit;
+    public String mainCategoryName;
+    public int mainCategoryId;
+    public String subCategoryName;
+    public int subCategoryId;
+    public String secondSubCategoryName;
+    public int secondSubCategoryId;
+    public String secondPlantName;
+    public String searchTerm;
+    public double expectedPlantPrice;
+    public int expectedPlantQuantity;
+    public List<String> paginationPlantNames = new ArrayList<>();
+    public List<String> expectedPaginationPlantNames = new ArrayList<>();
     public String username;
     public String otherUsername;
     public String password;
