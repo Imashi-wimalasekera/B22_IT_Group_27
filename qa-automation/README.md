@@ -21,26 +21,35 @@ Scenarios that fail because of a reported bug carry the tags `@known @BUG-xxx`.
 * JDK 21, Maven 3.9+, Git
 * MySQL and the QA Training App running on `http://localhost:8080`
   (`curl http://localhost:8080/api/health` must show `UP`)
-* Playwright browser, once per computer:
+* Playwright Chromium browser, once per computer:
 
 ```
 mvn test-compile
-mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.classpathScope=test -D exec.args="install chromium"
+mvn exec:java -e "-Dexec.mainClass=com.microsoft.playwright.CLI" "-Dexec.classpathScope=test" "-Dexec.args=install chromium"
 ```
+
+The `chromium` argument is intentional; omitting it asks Playwright to install all supported browsers.
 
 ## 3. Run
 
 ```
 mvn test                                          # everything
-mvn test -Dcucumber.filter.tags="@smoke"          # smoke set
-mvn test -Dcucumber.filter.tags="@m5"             # one member's module
-mvn test -Dcucumber.filter.tags="not @known"      # the "gate": all except known bugs
-mvn test -Dcucumber.filter.tags="@known"          # only the known-bug scenarios
-mvn test -Dheadless=false                         # watch the browser
-mvn test -DbaseUrl=http://other-host:8080         # another server
+mvn test '-Dcucumber.filter.tags=@smoke'          # smoke set
+mvn test '-Dcucumber.filter.tags=@m5'             # one member's module
+mvn test '-Dcucumber.filter.tags=not @known'      # the "gate": all except known bugs
+mvn test '-Dcucumber.filter.tags=@known'          # only the known-bug scenarios
+mvn test '-Dheadless=false'                       # watch the browser
+mvn test '-DbaseUrl=http://other-host:8080'       # another server
+mvn test '-Dcucumber.filter.tags=@BUG-001'        # to run specific bug
+mvn test '-Dcucumber.filter.name=.*M5-API-002.*'  # run specific test case 
 ```
 
-Reports: `target/cucumber-report.html`, `target/surefire-reports/`, `target/screenshots/`.
+In PowerShell, quote the entire `-Dproperty=value` argument as shown above, not only the value.
+
+Reports are written under `qa-automation/target/` when Maven is run from the repository root:
+`cucumber-report.html`, `surefire-reports/`, and `screenshots/`. A screenshot is saved for every
+UI scenario; failed UI scenarios are also attached to the Cucumber report. API-only scenarios do
+not produce screenshots.
 
 ## 4. Folder structure
 

@@ -14,6 +14,7 @@ import com.group.pages.ClientLoginPage;
 import com.group.support.Data;
 import com.group.support.TestContext;
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -125,6 +126,10 @@ public class M5UserSteps {
         ctx.lastResponse = ApiClient.patch(
                 "/api/admin/users/" + ctx.userId + "/deactivate", ctx.adminToken());
         ctx.lastResponse.then().statusCode(200);
+        assertEquals("ACTIVE", adminApiStatus(activeUsername),
+                "active test client should remain active during setup");
+        assertEquals("INACTIVE", adminApiStatus(ctx.username),
+                "filtered test client should be inactive during setup");
     }
 
     @When("a guest registers a new client with a unique username")
@@ -430,6 +435,7 @@ public class M5UserSteps {
     @Given("a client registered through the registration page is logged in")
     public void uiRegisteredClientIsLoggedIn() {
         createUniqueClient();
+        guestOpensRegistrationPage();
         submitRegistration(ctx.username, ctx.username + "@example.com", PASSWORD, PASSWORD);
         assertThat(ctx.page).hasURL(Pattern.compile(".*/client/login.*"));
         new ClientLoginPage(ctx.page).login(ctx.username, PASSWORD);
@@ -439,6 +445,7 @@ public class M5UserSteps {
     @Given("a client registered through the registration page has an API token")
     public void uiRegisteredClientHasApiToken() {
         createUniqueClient();
+        guestOpensRegistrationPage();
         submitRegistration(ctx.username, ctx.username + "@example.com", PASSWORD, PASSWORD);
         Response login = ApiClient.login("client", ctx.username, PASSWORD);
         login.then().statusCode(200);
@@ -510,8 +517,8 @@ public class M5UserSteps {
     public void onlyInactiveClientIsListed() {
         Locator rows = ctx.page.locator("tbody tr");
         assertTrue(rows.count() > 0);
-        assertThat(ctx.page.locator("tbody")).containsText(ctx.username);
-        assertFalse(ctx.page.locator("tbody").innerText().contains(ctx.otherUsername));
+        assertThat(exactUsernameCell(ctx.username)).hasCount(1);
+        assertThat(exactUsernameCell(ctx.otherUsername)).hasCount(0);
         for (int i = 0; i < rows.count(); i++) {
             assertThat(rows.nth(i).locator(".badge")).hasText("Inactive");
         }
@@ -589,8 +596,16 @@ public class M5UserSteps {
                 ctx.adminToken());
     }
 
+    private Locator exactUsernameCell(String username) {
+        return ctx.page.getByText(username, new Page.GetByTextOptions().setExact(true));
+    }
+
     private String adminApiStatus() {
-        return usersBySearch(ctx.username).then().statusCode(200)
+        return adminApiStatus(ctx.username);
+    }
+
+    private String adminApiStatus(String username) {
+        return usersBySearch(username).then().statusCode(200)
                 .extract().path("data.content[0].status");
     }
 }
