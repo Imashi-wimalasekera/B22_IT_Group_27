@@ -76,3 +76,88 @@ Feature: M4 Sales and purchases API (SRS 6.5.2, 7.5)
     Then the response status is 200
     And the response message is "Sale deleted successfully"
     And the plant stock is 10
+
+  Scenario: A client can buy the whole remaining stock
+    Given a plant with price 20 and stock 4 exists
+    When the client buys 4 of the plant
+    Then the response status is 201
+    And the purchase has unit price 20.00 and total price 80.00
+
+  Scenario Outline: A purchase with an invalid quantity value is refused
+    Given a plant with price 20 and stock 5 exists
+    When the client sends a purchase with the quantity value "<value>"
+    Then the response status is 400
+    And the response error for "quantity" is "Quantity must be a whole number"
+    And the plant stock is 5
+
+    Examples:
+      | value |
+      | 1.5   |
+      | abc   |
+
+  Scenario: A purchase without a quantity is refused
+    Given a plant with price 20 and stock 5 exists
+    When the client sends a purchase without a quantity
+    Then the response status is 400
+    And the response error for "quantity" is "Quantity is required"
+
+  Scenario: An admin token cannot be used to buy a plant
+    Given a plant with price 20 and stock 5 exists
+    When the admin token is used to buy 1 of the plant
+    Then the response status is 403
+    And the response message is "You do not have permission to access this resource"
+
+  Scenario: Buying a plant that does not exist is refused
+    When the client buys 1 of a plant that does not exist
+    Then the response status is 400
+    And the response error for "plantId" is "Plant not found"
+
+  Scenario: The Buy Plant details report a plant with no stock as out of stock
+    Given a plant with price 20 and stock 0 exists
+    When the client requests the purchase details of the plant
+    Then the response status is 200
+    And the response message is "Purchase details retrieved successfully"
+    And the purchase details show available stock 0 and out of stock true
+
+  Scenario: A client purchase keeps its unit price after the plant price changes
+    Given a plant with price 20 and stock 10 exists
+    And the client has bought 2 of the plant
+    And the admin has changed the plant price to 25
+    When the admin lists the sales for the plant
+    Then the response status is 200
+    And the sale in the list has customer "user", unit price 20.00 and total price 40.00
+
+  Scenario: Searching sales by plant name ignores letter case
+    Given a plant with price 20 and stock 10 exists
+    And the admin has sold 1 of the plant
+    When the admin lists the sales for the plant name in upper case
+    Then the response status is 200
+    And the sales list has 1 record
+
+  Scenario Outline: The customer type filter returns only that type of sale
+    Given a plant with price 20 and stock 10 exists
+    And the admin has sold 1 of the plant
+    And the client has bought 2 of the plant
+    When the admin lists the sales for the plant with customer type "<type>"
+    Then the response status is 200
+    And the sales list has 1 record
+    And every sale in the list has customer "<customer>" and customer type "<type>"
+
+    Examples:
+      | type   | customer |
+      | ADMIN  | Admin    |
+      | CLIENT | user     |
+
+  Scenario: The sales date filter is refused when soldFrom is after soldTo
+    When the admin lists the sales sold from "2026-11-30" to "2026-11-01"
+    Then the response status is 400
+    And the response message is "soldFrom must be on or before soldTo"
+
+  Scenario: The sales date filter uses Sri Lanka calendar days and returns UTC times
+    Given a plant with price 20 and stock 10 exists
+    And the admin has sold 2 of the plant
+    When the admin lists the sales for the plant sold today
+    Then the sales list has 1 record
+    And every sold date in the list is a UTC time
+    When the admin lists the sales for the plant sold yesterday
+    Then the sales list has 0 records

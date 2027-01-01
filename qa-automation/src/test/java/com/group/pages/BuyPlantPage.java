@@ -43,4 +43,25 @@ public class BuyPlantPage {
     public Locator outOfStockMessage() {
         return page.locator("#out-of-stock");
     }
+
+    public Locator plantName() {
+        return page.locator("#plant-name");
+    }
+
+    public Locator unitPrice() {
+        return page.locator("#unit-price");
+    }
+
+    public Locator quantity() {
+        return page.locator("#quantity");
+    }
+
+    public void cancel() {
+        page.locator("#cancel-purchase").click();
+    }
+
+    /** The "Plant not found" card shown for an unknown plant id. */
+    public Locator notFoundCard() {
+        return page.locator("#plant-not-found");
+    }
 }
