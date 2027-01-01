@@ -12,7 +12,7 @@ import org.junit.platform.suite.api.Suite;
  * Entry point. "mvn test" finds this class (its name ends with "Test") and runs every
  * .feature file under src/test/resources/features.
  *
- * Choose scenarios with tags:  mvn test -Dcucumber.filter.tags="@smoke"
+ * Choose scenarios with tags:  mvn test '-Dcucumber.filter.tags=@smoke'
  */
 @Suite
 @IncludeEngines("cucumber")

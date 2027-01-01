@@ -447,6 +447,9 @@ public class M5UserSteps {
         createUniqueClient();
         guestOpensRegistrationPage();
         submitRegistration(ctx.username, ctx.username + "@example.com", PASSWORD, PASSWORD);
+        assertThat(ctx.page).hasURL(Pattern.compile(".*/client/login.*"));
+        assertThat(new ClientLoginPage(ctx.page).message())
+                .containsText("Registration successful. Please log in.");
         Response login = ApiClient.login("client", ctx.username, PASSWORD);
         login.then().statusCode(200);
         ctx.clientTokenBefore = login.jsonPath().getString("data.token");

@@ -96,7 +96,7 @@ Feature: M3 Plant Management pages (SRS 6.4)
     When the admin opens the edit page for a missing plant
     Then the page displays "Plant not found" without a plant edit form
 
-  @M3-UI-012
+  @known @BUG-013 @M3-UI-012
   Scenario: Low stock badge is shown below five but not at five
     Given the admin plant categories exist
     And plants exist with quantities 4 and 5

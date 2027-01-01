@@ -29,7 +29,7 @@ Feature: M3 Plant Management API (SRS 6.4)
     And the response message is "Validation failed"
     And no additional plant was saved
 
-  @M3-API-004
+  @known @BUG-012 @M3-API-004
   Scenario: Creating a plant rejects a price of zero
     Given the admin plant categories exist
     When the admin creates a plant with price 0

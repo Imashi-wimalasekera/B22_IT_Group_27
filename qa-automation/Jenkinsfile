@@ -13,7 +13,9 @@ pipeline {
     stage('Check application') {
       steps {
         // The application and MySQL must already be running on this computer (port 8080).
-        bat 'powershell -ExecutionPolicy Bypass -File scripts/check-health.ps1'
+        dir('qa-automation') {
+          bat 'powershell -ExecutionPolicy Bypass -File scripts/check-health.ps1'
+        }
         // Linux / Mac:
         // sh 'for i in $(seq 1 20); do curl -s localhost:8080/api/health | grep -q UP && exit 0; sleep 3; done; exit 1'
       }
@@ -21,11 +23,13 @@ pipeline {
 
     stage('Gate tests') {
       steps {
-        bat 'mvn -B test -Dcucumber.filter.tags="not @known" -DbaseUrl=http://localhost:8080'
+        dir('qa-automation') {
+          bat 'mvn -B test -Dcucumber.filter.tags="not @known" -DbaseUrl=http://localhost:8080'
+        }
       }
       post {
         always {
-          junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+          junit allowEmptyResults: true, testResults: 'qa-automation/target/surefire-reports/*.xml'
         }
       }
     }
@@ -35,8 +39,10 @@ pipeline {
         // These scenarios fail on purpose until the developers fix the reported bugs.
         // The stage is marked UNSTABLE (yellow) instead of failing the whole build.
         catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
-          bat 'mvn -B test -Dcucumber.filter.tags="@known" ' +
-              '-DbaseUrl=http://localhost:8080 -Dcucumber.plugin="html:target/known-report.html"'
+          dir('qa-automation') {
+            bat 'mvn -B test -Dcucumber.filter.tags="@known" ' +
+                '-DbaseUrl=http://localhost:8080 -Dcucumber.plugin="html:target/known-report.html"'
+          }
         }
       }
     }
@@ -44,9 +50,9 @@ pipeline {
 
   post {
     always {
-      archiveArtifacts artifacts: 'target/*.html, target/*.json, target/screenshots/**',
+      archiveArtifacts artifacts: 'qa-automation/target/*.html, qa-automation/target/*.json, qa-automation/target/screenshots/**',
                        allowEmptyArchive: true
-      publishHTML([reportDir: 'target', reportFiles: 'cucumber-report.html',
+      publishHTML([reportDir: 'qa-automation/target', reportFiles: 'cucumber-report.html',
                    reportName: 'Cucumber Report', keepAll: true, allowMissing: true,
                    alwaysLinkToLastBuild: true])
     }
