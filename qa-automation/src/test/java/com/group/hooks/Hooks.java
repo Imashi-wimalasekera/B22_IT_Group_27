@@ -32,10 +32,13 @@ public class Hooks {
 
     @After("@ui")
     public void stopBrowser(Scenario scenario) throws Exception {
-        if (scenario.isFailed() && ctx.page != null) {
+        if (ctx.page != null) {
             byte[] png = ctx.page.screenshot();
-            scenario.attach(png, "image/png", "failure screenshot");
-            Path dir = Path.of("target", "screenshots");
+            if (scenario.isFailed()) {
+                scenario.attach(png, "image/png", "failure screenshot");
+            }
+            String buildDirectory = System.getProperty("qaAutomation.buildDirectory", "target");
+            Path dir = Path.of(buildDirectory, "screenshots");
             Files.createDirectories(dir);
             String file = scenario.getName().replaceAll("[^A-Za-z0-9]+", "_") + ".png";
             Files.write(dir.resolve(file), png);

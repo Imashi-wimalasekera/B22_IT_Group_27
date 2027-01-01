@@ -28,7 +28,13 @@ public class TestContext {
     public String plantName;
     public int plantId;
     public String categoryName;
+    public String categorySearchKey;
+    public String updatedCategoryName;
+    public String childCategoryName;
     public int categoryId;
+    public List<Integer> categoryIds;
+    public List<String> parentOptionsOnAdd;
+    public List<String> parentOptionsOnEdit;
     public String mainCategoryName;
     public int mainCategoryId;
     public String subCategoryName;
@@ -42,7 +48,11 @@ public class TestContext {
     public List<String> paginationPlantNames = new ArrayList<>();
     public List<String> expectedPaginationPlantNames = new ArrayList<>();
     public String username;
+    public String otherUsername;
     public String password;
+    public int userId;
+    public int adminId;
+    public String clientTokenBefore;
 
     private String adminToken;
     private String clientToken;
